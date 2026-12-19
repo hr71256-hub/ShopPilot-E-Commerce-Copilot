@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopPilot — AI E-commerce Business Copilot</title>
+  
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ========================================================================= -->
+  <!-- TOP NAVIGATION / HEADER (Modern B2B SaaS) -->
+  <!-- ========================================================================= -->
+  <header class="top-nav">
+    <div class="nav-container">
+      
+      <!-- Brand Logo -->
+      <div class="nav-brand" onclick="switchTab('dashboard')">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <span class="brand-title">ShopPilot</span>
+        <span class="brand-badge">AI Copilot</span>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9"></rect>
+            <rect x="14" y="3" width="7" height="5"></rect>
+            <rect x="14" y="12" width="7" height="9"></rect>
+            <rect x="3" y="16" width="7" height="5"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-tab" data-tab="inventory" onclick="switchTab('inventory')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+          <span>Inventory</span>
+        </button>
+        <button class="nav-tab ai-tab" data-tab="copilot" onclick="switchTab('copilot')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+          </svg>
+          <span>AI Copilot</span>
+        </button>
+      </nav>
+
+      <!-- Right Header Actions -->
+      <div class="nav-actions">
+        <!-- Live System Status Badge -->
+        <div class="status-indicator" id="navSystemStatus" title="Real-time application data sync">
+          <span class="status-dot"></span>
+          <span class="status-label">Data Synced</span>
+        </div>
+
+        <!-- CSV Import Button -->
+        <button class="btn btn-secondary btn-sm" onclick="openCSVModal()" title="Upload products.csv or orders.csv">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Import CSV</span>
+        </button>
+
+        <!-- Notifications Bell -->
+        <button class="icon-button" onclick="toggleAlertsDrawer()" title="View dynamic business alerts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+          </svg>
+          <span class="notification-badge" id="alertBadgeCount">0</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN APPLICATION CONTENT CONTAINER -->
+  <!-- ========================================================================= -->
+  <main class="main-content">
+
+    <!-- ----------------------------------------------------------------------- -->
+    <!-- SECTION 1: DASHBOARD VIEW -->
+    <!-- ----------------------------------------------------------------------- -->
+    <section id="dashboardSection" class="view-section active">
+      
+      <!-- Dashboard Header & Actions -->
+      <div class="section-header">
+        <div>
+          <h1 class="page-title">Executive Business Dashboard</h1>
+          <p class="page-subtitle">Real-time store metrics, growth momentum, and continuous inventory intelligence</p>
+        </div>
+        <div class="header-action-group">
+          <button class="btn btn-ai" onclick="generateDashboardSummary()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+            </svg>
+            <span>Generate Business Summary</span>
+          </button>
+          <button class="btn btn-secondary" onclick="loadDashboardData()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Business Summary Banner (Dynamic) -->
+      <div class="summary-banner" id="dashboardSummaryBanner" style="display: none;">
+        <div class="summary-banner-header">
+          <div class="summary-title">
+            <span class="sparkle-icon">✨</span>
+            <span>AI Executive Business Briefing</span>
+          </div>
+          <button class="btn-close-banner" onclick="closeDashboardSummary()">✕</button>
+        </div>
+        <div class="summary-content" id="dashboardSummaryContent">
+          <!-- Populated by AI -->
+        </div>
+      </div>
+
+      <!-- 8 Dynamic KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Revenue</span>
+            <span class="kpi-icon icon-emerald">₹</span>
+          </div>
+          <div class="kpi-value" id="kpiTotalRevenue">₹0.00</div>
+          <div class="kpi-footer">
+            <span class="trend-badge" id="kpiRevenueGrowth">+0.0%</span>
+            <span class="kpi-subtext">vs prior 14 days</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Orders</span>
+            <span class="kpi-icon icon-blue">📦</span>
+          </div>
+          <div class="kpi-value" id="kpiTotalOrders">0</div>
+          <div class="kpi-footer">
+            <span class="trend-badge" id="kpiOrderGrowth">+0.0%</span>
+            <span class="kpi-subtext">30-day volume</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Net Profit</span>
+            <span class="kpi-icon icon-purple">📈</span>
+          </div>
+          <div class="kpi-value" id="kpiTotalProfit">₹0.00</div>
+          <div class="kpi-footer">
+            <span class="trend-badge" id="kpiProfitGrowth">+0.0%</span>
+            <span class="kpi-subtext">margin after costs</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Average Order Value</span>
+            <span class="kpi-icon icon-indigo">🛒</span>
+          </div>
+          <div class="kpi-value" id="kpiAOV">₹0.00</div>
+          <div class="kpi-footer">
+            <span class="kpi-subtext">Revenue per order</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Inventory Asset Value</span>
+            <span class="kpi-icon icon-amber">💰</span>
+          </div>
+          <div class="kpi-value" id="kpiInventoryValue">₹0.00</div>
+          <div class="kpi-footer">
+            <span class="kpi-subtext">Cost valuation held</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Active Catalog</span>
+            <span class="kpi-icon icon-slate">🏷️</span>
+          </div>
+          <div class="kpi-value" id="kpiTotalProducts">0</div>
+          <div class="kpi-footer">
+            <span class="kpi-subtext">Managed SKUs</span>
+          </div>
+        </div>
+
+        <div class="kpi-card" onclick="filterByStatus('Low Stock')" style="cursor: pointer;">
+          <div class="kpi-header">
+            <span class="kpi-label">Low Stock Warning</span>
+            <span class="kpi-icon icon-warning">⚠️</span>
+          </div>
+          <div class="kpi-value warning-text" id="kpiLowStock">0</div>
+          <div class="kpi-footer">
+            <span class="kpi-link">Click to view in inventory →</span>
+          </div>
+        </div>
+
+        <div class="kpi-card" onclick="filterByStatus('Out of Stock')" style="cursor: pointer;">
+          <div class="kpi-header">
+            <span class="kpi-label">Out of Stock</span>
+            <span class="kpi-icon icon-danger">🚫</span>
+          </div>
+          <div class="kpi-value danger-text" id="kpiOutOfStock">0</div>
+          <div class="kpi-footer">
+            <span class="kpi-link">Immediate reorder required →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1: Sales & Orders Trends -->
+      <div class="charts-grid">
+        <div class="chart-card span-2">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Daily Sales & Net Profit Velocity</h3>
+              <p class="card-subtitle">30-day historical performance calculated via Pandas</p>
+            </div>
+            <div class="chart-legend-indicator">
+              <span class="legend-dot dot-revenue"></span> Revenue
+              <span class="legend-dot dot-profit"></span> Profit
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="salesTrendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Revenue Share by Category</h3>
+              <p class="card-subtitle">Contribution across product sectors</p>
+            </div>
+          </div>
+          <div class="chart-container doughnut-container">
+            <canvas id="categoryShareChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tables Row: Top Performers & Category Breakdown -->
+      <div class="tables-grid">
+        <!-- Best Sellers -->
+        <div class="table-card">
+          <div class="card-header">
+            <h3 class="card-title">Top Selling Products</h3>
+            <span class="badge badge-success">High Velocity</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Units</th>
+                  <th>Revenue</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="topSellingTableBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Underperforming & Slow Moving -->
+        <div class="table-card">
+          <div class="card-header">
+            <h3 class="card-title">Underperforming / Attention Needed</h3>
+            <span class="badge badge-warning">Low Turnover</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Stock</th>
+                  <th>Units Sold</th>
+                  <th>Coverage</th>
+                  <th>Trend</th>
+                </tr>
+              </thead>
+              <tbody id="underperformingTableBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ----------------------------------------------------------------------- -->
+    <!-- SECTION 2: INVENTORY VIEW -->
+    <!-- ----------------------------------------------------------------------- -->
+    <section id="inventorySection" class="view-section">
+      
+      <!-- Section Header -->
+      <div class="section-header">
+        <div>
+          <h1 class="page-title">Inventory Operations & Catalog</h1>
+          <p class="page-subtitle">Real-time stock control, multi-attribute filtering, and predictive demand tracking</p>
+        </div>
+        <div class="header-action-group">
+          <button class="btn btn-ai" id="btnAskAIAboutFiltered" onclick="askAIAboutFilteredResults()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+            </svg>
+            <span>Ask AI About Results (<span id="filteredCountBadge">0</span>)</span>
+          </button>
+          <button class="btn btn-primary" onclick="openAddProductModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Product</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Advanced Filter Panel -->
+      <div class="filter-panel">
+        
+        <!-- Search and Primary Controls -->
+        <div class="filter-top-row">
+          <!-- Search Bar -->
+          <div class="search-input-wrapper">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="inventorySearchInput" class="search-input" placeholder="Search by product name, SKU, category, or supplier (e.g. 'mouse')..." oninput="handleSearchInput()" />
+            <button class="search-clear-btn" id="searchClearBtn" onclick="clearSearch()" style="display: none;">✕</button>
+          </div>
+
+          <!-- Sort Select -->
+          <div class="sort-wrapper">
+            <label class="filter-label">Sort by:</label>
+            <select id="sortBySelect" class="form-select" onchange="handleFilterChange()">
+              <option value="name:asc">Name: A → Z</option>
+              <option value="name:desc">Name: Z → A</option>
+              <option value="price:asc">Price: Low → High</option>
+              <option value="price:desc">Price: High → Low</option>
+              <option value="stock:asc">Stock: Low → High</option>
+              <option value="stock:desc">Stock: High → Low</option>
+              <option value="sales:desc">Sales: Highest</option>
+              <option value="sales:asc">Sales: Lowest</option>
+              <option value="revenue:desc">Revenue: Highest</option>
+              <option value="profit:desc">Profit: Highest</option>
+              <option value="date_added:desc">Recently Added</option>
+            </select>
+          </div>
+
+          <!-- View Toggle Buttons -->
+          <div class="view-toggles">
+            <button class="toggle-btn active" id="viewTableBtn" onclick="switchInventoryView('table')" title="Table View">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <button class="toggle-btn" id="viewGridBtn" onclick="switchInventoryView('grid')" title="Grid View">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Controls Grid -->
+        <div class="filter-controls-grid">
+          
+          <!-- Category Filter (Multi-select) -->
+          <div class="filter-group span-full">
+            <label class="filter-label">Categories:</label>
+            <div class="category-chips-container" id="categoryChipsContainer">
+              <button class="filter-pill active" data-category="all" onclick="toggleCategoryFilter('all')">All Categories</button>
+              <!-- Loaded dynamically from backend -->
+            </div>
+          </div>
+
+          <!-- Price Range Slider & Inputs -->
+          <div class="filter-group">
+            <label class="filter-label">Price Range (₹):</label>
+            <div class="range-inputs-row">
+              <input type="number" id="minPriceInput" class="range-input" placeholder="Min" min="0" onchange="handleFilterChange()" />
+              <span class="range-separator">—</span>
+              <input type="number" id="maxPriceInput" class="range-input" placeholder="Max" min="0" onchange="handleFilterChange()" />
+            </div>
+            <div class="quick-range-chips">
+              <button class="chip-sm" onclick="setPriceRange(0, 1000)">Under ₹1K</button>
+              <button class="chip-sm" onclick="setPriceRange(1000, 2500)">₹1K–₹2.5K</button>
+              <button class="chip-sm" onclick="setPriceRange(2500, 5000)">₹2.5K–₹5K</button>
+              <button class="chip-sm" onclick="clearPriceRange()">Reset</button>
+            </div>
+          </div>
+
+          <!-- Stock Level Range -->
+          <div class="filter-group">
+            <label class="filter-label">Stock Quantity:</label>
+            <select id="stockRangeSelect" class="form-select" onchange="handleFilterChange()">
+              <option value="all">Any Quantity</option>
+              <option value="0-10">0 – 10 units (Low)</option>
+              <option value="10-50">10 – 50 units (Medium)</option>
+              <option value="50-100">50 – 100 units (Adequate)</option>
+              <option value="100+">100+ units (Overstock)</option>
+            </select>
+          </div>
+
+          <!-- Stock Status Filter -->
+          <div class="filter-group">
+            <label class="filter-label">Stock Status:</label>
+            <select id="stockStatusSelect" class="form-select" onchange="handleFilterChange()">
+              <option value="all">All Statuses</option>
+              <option value="In Stock">In Stock Only</option>
+              <option value="Healthy">Healthy Stock</option>
+              <option value="Low Stock">Low Stock</option>
+              <option value="Critical">Critical (≤ 3 units)</option>
+              <option value="Out of Stock">Out of Stock (0 units)</option>
+              <option value="Overstock">Overstock (>90 days coverage)</option>
+            </select>
+          </div>
+
+          <!-- Demand Trend Filter -->
+          <div class="filter-group">
+            <label class="filter-label">Demand Trend:</label>
+            <select id="demandTrendSelect" class="form-select" onchange="handleFilterChange()">
+              <option value="all">All Trends</option>
+              <option value="Increasing">Increasing (Surging)</option>
+              <option value="Stable">Stable</option>
+              <option value="Declining">Declining</option>
+            </select>
+          </div>
+
+          <!-- Performance Filter -->
+          <div class="filter-group">
+            <label class="filter-label">Performance:</label>
+            <select id="performanceSelect" class="form-select" onchange="handleFilterChange()">
+              <option value="all">All Performance</option>
+              <option value="Best Seller">Best Seller</option>
+              <option value="Average">Average</option>
+              <option value="Underperforming">Underperforming</option>
+              <option value="Slow Moving">Slow Moving</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Active Filter Chips Bar -->
+        <div class="active-filters-bar" id="activeFiltersBar" style="display: none;">
+          <span class="active-filters-label">Active Filters:</span>
+          <div class="active-chips-list" id="activeChipsList">
+            <!-- Rendered dynamically -->
+          </div>
+          <button class="clear-all-btn" onclick="clearAllFilters()">Clear All</button>
+        </div>
+
+      </div>
+
+      <!-- Results Count & Inventory View Container -->
+      <div class="inventory-results-header">
+        <div class="results-count-text" id="inventoryCountText">Showing 0 products</div>
+      </div>
+
+      <!-- Table View -->
+      <div class="inventory-table-container" id="inventoryTableWrapper">
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Coverage</th>
+              <th>Sold (30d)</th>
+              <th>Revenue</th>
+              <th>Demand</th>
+              <th>Status</th>
+              <th class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTableBody">
+            <!-- Dynamically injected -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Grid View (Cards) -->
+      <div class="inventory-grid-container" id="inventoryGridWrapper" style="display: none;">
+        <!-- Dynamically injected -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="inventoryEmptyState" style="display: none;">
+        <div class="empty-icon">🔍</div>
+        <h3>No matching products found</h3>
+        <p>No inventory items match your current filter and search criteria. Try adjusting or clearing your filters.</p>
+        <button class="btn btn-secondary" onclick="clearAllFilters()">Reset All Filters</button>
+      </div>
+
+    </section>
+
+    <!-- ----------------------------------------------------------------------- -->
+    <!-- SECTION 3: AI COPILOT VIEW -->
+    <!-- ----------------------------------------------------------------------- -->
+    <section id="copilotSection" class="view-section">
+      <div class="copilot-container">
+        
+        <!-- Copilot Header -->
+        <div class="copilot-header">
+          <div class="copilot-title-wrapper">
+            <div class="copilot-avatar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="copilot-title">ShopPilot Copilot</h2>
+              <div class="copilot-status-line">
+                <span class="pulse-dot"></span>
+                <span id="copilotModelIndicator">Catalog search and store analytics</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="copilot-actions">
+            <button class="btn btn-secondary btn-sm" onclick="clearChatHistory()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+              <span>Clear Chat</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtered Context Bar (Appears if user routed with filtered products) -->
+        <div class="copilot-context-banner" id="copilotContextBanner" style="display: none;">
+          <div class="context-banner-text">
+            <span>🎯 <strong>Active Filter Context</strong>: Copilot is currently grounded on <span id="contextFilteredCount">0</span> filtered products.</span>
+          </div>
+          <button class="btn-clear-context" onclick="clearCopilotFilteredContext()">Reset to Full Store</button>
+        </div>
+
+        <!-- Chat Conversation Scroll Area -->
+        <div class="chat-messages-area" id="chatMessagesArea">
+          <!-- Welcome Message -->
+          <div class="chat-bubble ai-bubble">
+            <div class="bubble-header">
+              <span class="bubble-sender">ShopPilot Copilot</span>
+              <span class="bubble-time">Just now</span>
+            </div>
+            <div class="bubble-content">
+              <p>Hello! I am your AI Business Copilot. I analyze your store's live data and provide real-time business intelligence and inventory insights.</p>
+              <p>Describe a product in your own words, look up a SKU, or ask about sales and stock.</p>
+              <ul class="example-commands-list">
+                <li><code>"Which products should I restock first?"</code></li>
+                <li><code>"Which product has the highest demand in the last 7 days?"</code></li>
+                <li><code>"Show all products that are out of stock"</code></li>
+                <li><code>"Find lightweight bags for a daily commute."</code></li>
+                <li><code>"What should I focus on today?"</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggested Prompt Chips -->
+        <div class="suggested-prompts-row" id="suggestedPromptsRow">
+          <span class="suggested-label">Suggestions:</span>
+          <button class="prompt-chip" onclick="sendSuggestedPrompt('Find something to tune out train noise')">Search by meaning</button>
+          <button class="prompt-chip" onclick="sendSuggestedPrompt('Which lightweight commuter bags under ₹2,000 have fewer than 5 units left, and how many did each sell from 2026-11-01 to 2026-11-30?')">Search stock and sales</button>
+          <button class="prompt-chip" onclick="sendSuggestedPrompt('Which products should I restock first?')">Restock priorities</button>
+          <button class="prompt-chip" onclick="sendSuggestedPrompt('Which product has the highest demand in the last 7 days?')">Highest demand</button>
+          <button class="prompt-chip" onclick="sendSuggestedPrompt('What should I focus on today?')">Today's focus</button>
+          <button class="prompt-chip" onclick="sendSuggestedPrompt('Which category generated the most revenue?')">Top category</button>
+          <button class="prompt-chip" onclick="sendSuggestedPrompt('Show me products that are out of stock')">Out of stock</button>
+          <button class="prompt-chip" onclick="sendSuggestedPrompt('Generate Weekly Business Summary')">Business summary</button>
+        </div>
+
+        <!-- Chat Input Bar -->
+        <div class="chat-input-container">
+          <textarea id="copilotTextInput" class="chat-textarea" placeholder="Ask a business question (e.g. 'Which products should I restock first?' or 'Highest demand product')..." rows="1" onkeydown="handleChatKeyDown(event)"></textarea>
+          <button id="copilotSendBtn" class="btn btn-primary btn-send" onclick="sendCopilotMessage()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span>Send</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- MODALS & DRAWERS -->
+  <!-- ========================================================================= -->
+
+  <!-- 1. Product Detail Modal -->
+  <div class="modal-overlay" id="productDetailModal" style="display: none;">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalProdName">Product Details</h2>
+          <span class="modal-subtitle" id="modalProdId">PROD-001</span>
+        </div>
+        <button class="modal-close-btn" onclick="closeProductModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- AI Insight Box -->
+        <div class="ai-insight-box">
+          <div class="insight-badge">Inventory insight</div>
+          <p id="modalProdAiInsight">Calculating historical velocity...</p>
+        </div>
+
+        <!-- 4 Core Metrics Grid -->
+        <div class="product-stats-grid">
+          <div class="p-stat-card">
+            <span class="p-stat-label">Selling Price</span>
+            <span class="p-stat-val" id="modalProdPrice">₹0.00</span>
+          </div>
+          <div class="p-stat-card">
+            <span class="p-stat-label">Unit Cost</span>
+            <span class="p-stat-val" id="modalProdCost">₹0.00</span>
+          </div>
+          <div class="p-stat-card">
+            <span class="p-stat-label">Current Stock</span>
+            <span class="p-stat-val" id="modalProdStock">0</span>
+          </div>
+          <div class="p-stat-card">
+            <span class="p-stat-label">Stock Coverage</span>
+            <span class="p-stat-val" id="modalProdCoverage">0 days</span>
+          </div>
+        </div>
+
+        <!-- Secondary Specs Grid -->
+        <div class="specs-grid">
+          <div><strong>Category:</strong> <span id="modalProdCategory">-</span></div>
+          <div><strong>Supplier:</strong> <span id="modalProdSupplier">-</span></div>
+          <div><strong>Reorder Level:</strong> <span id="modalProdReorder">10</span></div>
+          <div><strong>Daily Sales:</strong> <span id="modalProdDailySales">0</span></div>
+          <div><strong>Units Sold (30d):</strong> <span id="modalProdSold">0</span></div>
+          <div><strong>Total Revenue:</strong> <span id="modalProdRevenue">₹0.00</span></div>
+          <div><strong>Total Profit:</strong> <span id="modalProdProfit">₹0.00</span></div>
+          <div><strong>Profit Margin:</strong> <span id="modalProdMargin">0%</span></div>
+        </div>
+
+        <!-- Sales Trend Sparkline Chart -->
+        <div class="product-chart-wrapper">
+          <h4 class="chart-section-title">30-Day Sales Velocity</h4>
+          <div style="height: 160px;">
+            <canvas id="productSalesTrendChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="openAdjustStockModalCurrent()">Adjust Stock</button>
+        <button class="btn btn-secondary" onclick="openChangePriceModalCurrent()">Change Price</button>
+        <button class="btn btn-secondary" onclick="openEditProductModalCurrent()">Edit Details</button>
+        <button class="btn btn-danger" onclick="promptDeleteProductCurrent()">Delete Product</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Add / Edit Product Modal -->
+  <div class="modal-overlay" id="addEditProductModal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="addEditModalTitle">Add New Product</h2>
+        <button class="modal-close-btn" onclick="closeAddEditModal()">✕</button>
+      </div>
+      <form id="addEditProductForm" onsubmit="handleProductFormSubmit(event)">
+        <div class="modal-body">
+          <input type="hidden" id="formProductId" />
+          
+          <div class="form-group">
+            <label class="form-label">Product Name *</label>
+            <input type="text" id="formProductName" class="form-control" required placeholder="e.g. Ergonomic Bluetooth Mouse" />
+          </div>
+          <div class="form-group">
+            <label for="formProductDescription">Description</label>
+            <textarea id="formProductDescription" class="form-control" maxlength="1000" rows="2" placeholder="Add features and use cases for catalog search"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Category *</label>
+              <input type="text" id="formProductCategory" class="form-control" required placeholder="e.g. Electronics" list="categoryDatalist" />
+              <datalist id="categoryDatalist"></datalist>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Supplier *</label>
+              <input type="text" id="formProductSupplier" class="form-control" required placeholder="e.g. Global Tech Ltd" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Selling Price (₹) *</label>
+              <input type="number" step="0.01" min="1" id="formProductPrice" class="form-control" required placeholder="999.00" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Unit Cost (₹) *</label>
+              <input type="number" step="0.01" min="1" id="formProductCost" class="form-control" required placeholder="450.00" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Initial Stock *</label>
+              <input type="number" min="0" id="formProductStock" class="form-control" required placeholder="50" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Reorder Level *</label>
+              <input type="number" min="0" id="formProductReorder" class="form-control" required placeholder="15" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeAddEditModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="addEditSubmitBtn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Adjust Stock Modal -->
+  <div class="modal-overlay" id="adjustStockModal" style="display: none;">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title">Adjust Inventory Stock</h2>
+        <button class="modal-close-btn" onclick="closeAdjustStockModal()">✕</button>
+      </div>
+      <form id="adjustStockForm" onsubmit="handleAdjustStockSubmit(event)">
+        <div class="modal-body">
+          <input type="hidden" id="stockAdjustProdId" />
+          <p id="stockAdjustProdName" style="font-weight: 600; margin-bottom: 12px;">Product</p>
+          
+          <div class="form-group">
+            <label class="form-label">Adjustment Mode:</label>
+            <div class="radio-row">
+              <label><input type="radio" name="stockAdjustMode" value="delta" checked onchange="toggleStockMode()" /> Add / Remove Delta (+/-)</label>
+              <label><input type="radio" name="stockAdjustMode" value="set" onchange="toggleStockMode()" /> Set Absolute Quantity</label>
+            </div>
+          </div>
+
+          <div class="form-group" id="stockDeltaGroup">
+            <label class="form-label">Units to Add (e.g. 50 or -10):</label>
+            <input type="number" id="stockDeltaInput" class="form-control" placeholder="50" />
+          </div>
+
+          <div class="form-group" id="stockSetGroup" style="display: none;">
+            <label class="form-label">New Exact Stock Quantity:</label>
+            <input type="number" min="0" id="stockSetInput" class="form-control" placeholder="100" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeAdjustStockModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Stock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Change Price Modal -->
+  <div class="modal-overlay" id="changePriceModal" style="display: none;">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title">Update Product Price</h2>
+        <button class="modal-close-btn" onclick="closeChangePriceModal()">✕</button>
+      </div>
+      <form id="changePriceForm" onsubmit="handleChangePriceSubmit(event)">
+        <div class="modal-body">
+          <input type="hidden" id="priceAdjustProdId" />
+          <p id="priceAdjustProdName" style="font-weight: 600; margin-bottom: 12px;">Product</p>
+          
+          <div class="form-group">
+            <label class="form-label">New Selling Price (₹):</label>
+            <input type="number" step="0.01" min="1" id="newPriceInput" class="form-control" required placeholder="849.00" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeChangePriceModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Price</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Destructive Action Confirmation Modal -->
+  <div class="modal-overlay" id="confirmationModal" style="display: none;">
+    <div class="modal-card modal-sm confirmation-card">
+      <div class="modal-header">
+        <div class="warning-title-wrap">
+          <span class="warning-icon">⚠️</span>
+          <h2 class="modal-title">Confirm Action</h2>
+        </div>
+        <button class="modal-close-btn" onclick="closeConfirmationModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmationMessageText" class="confirmation-text">Are you sure you want to proceed?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeConfirmationModal()">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmActionExecuteBtn">Confirm & Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. CSV Upload Modal -->
+  <div class="modal-overlay" id="csvUploadModal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Import Data from CSV</h2>
+        <button class="modal-close-btn" onclick="closeCSVModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description">
+          Upload either <code>products.csv</code> to add/update catalog items, or <code>orders.csv</code> to ingest historical transactions.
+        </p>
+        
+        <div class="upload-dropzone" id="csvDropzone" onclick="document.getElementById('csvFileInput').click()">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <p class="dropzone-primary-text">Click to select CSV file</p>
+          <p class="dropzone-sub-text">Supported: products.csv, orders.csv</p>
+          <input type="file" id="csvFileInput" accept=".csv" style="display: none;" onchange="handleCSVFileSelected(event)" />
+        </div>
+
+        <div id="selectedCSVFileInfo" style="display: none; margin-top: 14px; padding: 10px; background: rgba(255,255,255,0.04); border-radius: 8px;">
+          <span id="selectedCSVFileName">file.csv</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeCSVModal()">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnUploadCSVSubmit" onclick="uploadCSVFile()" disabled>Upload & Ingest</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Dynamic Business Alerts Drawer -->
+  <div class="drawer-overlay" id="alertsDrawerOverlay" style="display: none;" onclick="toggleAlertsDrawer()"></div>
+  <aside class="alerts-drawer" id="alertsDrawer">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+        </svg>
+        <h3>Business Intelligence Alerts</h3>
+      </div>
+      <button class="drawer-close-btn" onclick="toggleAlertsDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" id="alertsDrawerBody">
+      <!-- Dynamic alert cards -->
+    </div>
+  </aside>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/inventory.js"></script>
+  <script src="/js/copilot.js"></script>
+  <script>
+    // Global Tab Switching Logic
+    function switchTab(tabId) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+      
+      const targetSection = document.getElementById(tabId + 'Section');
+      const targetTab = document.querySelector(`.nav-tab[data-tab="${tabId}"]`);
+      
+      if (targetSection) targetSection.classList.add('active');
+      if (targetTab) targetTab.classList.add('active');
+
+      if (tabId === 'dashboard') {
+        loadDashboardData();
+      } else if (tabId === 'inventory') {
+        loadInventoryData();
+      } else if (tabId === 'copilot') {
+        scrollChatToBottom();
+      }
+    }
+
+    // Toast helper
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDashboardData();
+      loadSystemStatus();
+      loadInventoryData();
+    });
+
+    async function loadSystemStatus() {
+      try {
+        const res = await fetch('/api/dashboard/status');
+        if (res.ok) {
+          const data = await res.json();
+          const badge = document.getElementById('navSystemStatus');
+          if (badge) {
+            badge.innerHTML = `<span class="status-dot"></span><span class="status-label">${data.historical_orders_count} Orders • ${data.total_products_count} Products</span>`;
+          }
+          const copilotIndicator = document.getElementById('copilotModelIndicator');
+          if (copilotIndicator) {
+            if (data.gemini_configured) {
+              copilotIndicator.textContent = `Catalog search + store analytics • Gemini configured`;
+            } else {
+              copilotIndicator.textContent = 'Local catalog search and store analytics';
+            }
+          }
+        }
+      } catch (err) {
+        console.error('Error fetching system status:', err);
+      }
+    }
+
+    // Alert Drawer Toggle
+    function toggleAlertsDrawer() {
+      const drawer = document.getElementById('alertsDrawer');
+      const overlay = document.getElementById('alertsDrawerOverlay');
+      const isOpen = drawer.classList.contains('open');
+      if (isOpen) {
+        drawer.classList.remove('open');
+        overlay.style.display = 'none';
+      } else {
+        drawer.classList.add('open');
+        overlay.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>

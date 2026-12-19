@@ -1,0 +1,6 @@
+product_id,name,category,price,cost,stock,supplier,reorder_level,date_added
+PROD-033,Active Noise-Cancelling Earbuds Pro,Electronics,3499.00,1800.00,40,SoundCore Systems,15,2026-09-15
+PROD-034,Smart Fitness Tracker Band,Wearables,2299.00,1100.00,25,FitTech Gear,10,2026-09-15
+PROD-035,Compact Italian Espresso Maker,Home & Kitchen,6899.00,3900.00,8,BaristaCraft,10,2026-09-15
+PROD-036,Ergonomic Lumbar Office Chair,Furniture,8499.00,4800.00,15,PosturePlus Labs,5,2026-09-15
+PROD-037,All-Weather Thermal Running Windbreaker,Clothing,2799.00,1350.00,0,AeroFit Apparel,10,2026-09-15

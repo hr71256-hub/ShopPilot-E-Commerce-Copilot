@@ -1,0 +1,46 @@
+product_id,name,category,price,cost,stock,supplier,reorder_level,date_added,description
+PROD-001,Wireless Mouse,Electronics,849.0,380.0,12,LogiTech Components,20,2026-08-01,Cordless USB mouse for laptops and office work with a compact travel design.
+PROD-002,Gaming Mouse,Electronics,1899.0,850.0,45,RazerTech Asia,15,2026-08-05,Programmable wired gaming mouse with RGB lighting and high DPI for PC games.
+PROD-003,Mechanical Keyboard,Electronics,3299.0,1600.0,8,KeyChron Supplies,15,2026-08-10,Tactile mechanical typing keyboard with backlit keys for office desks and gaming.
+PROD-004,USB-C Multiport Hub,Electronics,1499.0,620.0,0,AnkerTech Corp,10,2026-08-12,Laptop docking adapter that adds HDMI display output and USB ports for a home office.
+PROD-005,Noise Cancelling Headphones,Electronics,4999.0,2400.0,3,AudioPro Labs,10,2026-08-15,"Over-ear headphones that reduce background noise on flights, trains and busy commutes."
+PROD-006,4K Ultra HD Webcam,Electronics,2799.0,1250.0,18,VisionTech Global,10,2026-08-18,"Computer camera for remote work, video conferences, online classes and streaming."
+PROD-007,Portable Bluetooth Speaker,Electronics,1299.0,550.0,140,SoundWave Ltd,25,2026-08-02,"Battery-powered wireless speaker for music, picnics, travel and small parties."
+PROD-008,Ergonomic Mouse Pad,Electronics,399.0,120.0,65,ComfortDesk Ltd,20,2026-08-04,Cushioned wrist support and smooth desk mat for comfortable computer work.
+PROD-009,Cotton Crewneck T-Shirt,Clothing,699.0,220.0,85,FabricWorld India,30,2026-08-01,Soft cotton short-sleeve basic top for everyday wear in warm weather.
+PROD-010,Slim Fit Denim Jeans,Clothing,1799.0,720.0,22,DenimCraft Mills,25,2026-08-08,Tailored stretch denim trousers for casual outfits and everyday wear.
+PROD-011,Classic Fleece Hoodie,Clothing,1599.0,610.0,2,WarmWear Apparel,15,2026-08-14,Warm pullover sweatshirt with a hood and soft fleece for chilly weather.
+PROD-012,Breathable Athletic Shorts,Clothing,799.0,280.0,1,ActiveLife Wear,20,2026-08-16,"Quick-drying breathable shorts for training, cardio, running and gym workouts."
+PROD-013,Linen Casual Shirt,Clothing,1399.0,510.0,55,LoomCraft Textiles,20,2026-08-09,Light breathable button-down shirt for summer heat and casual office outfits.
+PROD-014,Oversized Graphic Tee,Clothing,899.0,290.0,150,UrbanVibe Apparel,30,2026-08-03,Loose cotton shirt with a printed design for relaxed everyday streetwear.
+PROD-015,Pro Running Shoes,Footwear,2999.0,1200.0,14,AeroFit Sports,20,2026-08-07,"Cushioned road running trainers for jogging, treadmill workouts and exercise."
+PROD-016,Classic Canvas Sneakers,Footwear,1499.0,550.0,48,StreetWalk Footwear,20,2026-08-11,Simple casual canvas trainers for walking and everyday outfits.
+PROD-017,Waterproof Hiking Boots,Footwear,3899.0,1750.0,5,TrailBlaze Gear,10,2026-08-13,Waterproof walking footwear with ankle support and grippy soles for wet trails.
+PROD-018,Lightweight Slip-on Loafers,Footwear,1899.0,750.0,0,ComfortStep Ltd,15,2026-08-17,Lightweight slip-on dress shoes for office and daily walking.
+PROD-019,Comfort Foam Slides,Footwear,699.0,210.0,95,SoleComfort Inc,25,2026-08-05,"Cushioned open-toe sandals for indoor wear, poolside and quick errands."
+PROD-020,Stainless Steel Electric Kettle,Home & Kitchen,1699.0,780.0,18,PrestigeKitchen,15,2026-08-06,"Electric hot water boiler for brewing tea, coffee and instant meals."
+PROD-021,Digital Air Fryer 4.5L,Home & Kitchen,4499.0,2100.0,1,ChefMaster Home,8,2026-08-15,Countertop hot-air cooker for crispy snacks and low-oil weeknight meals.
+PROD-022,Non-Stick Frying Pan Set,Home & Kitchen,1999.0,820.0,32,CulinaryTech Ltd,15,2026-08-08,"Easy-clean non-stick cookware for frying eggs, pancakes and everyday meals."
+PROD-023,Ceramic Coffee Mug Set,Home & Kitchen,799.0,240.0,110,ArtisanCeramics,30,2026-08-02,"Ceramic cups for hot drinks, tea and coffee, with a comfortable handle."
+PROD-024,Chef Kitchen Knife Set,Home & Kitchen,2499.0,950.0,9,SteelSharp Cutlery,12,2026-08-12,"Kitchen cutlery for slicing, dicing and chopping ingredients during meal prep."
+PROD-025,Top-Grain Leather Wallet,Accessories,1199.0,420.0,42,RoyalLeather Crafts,15,2026-08-04,Slim leather card holder and cash wallet for everyday carry.
+PROD-026,Polarized Aviator Sunglasses,Accessories,1599.0,520.0,0,ShadeMaster Optical,15,2026-08-18,Glare-reducing sunglasses for sunny drives and outdoor use.
+PROD-027,Water-Resistant Laptop Backpack,Accessories,2299.0,920.0,28,PackWell Luggage,15,2026-08-07,Weather-resistant padded computer backpack for office commuting and laptop travel.
+PROD-028,Minimalist Stainless Steel Watch,Accessories,2899.0,1100.0,7,ChronoTech Time,10,2026-08-14,Analog stainless-steel wristwatch for office and formal outfits.
+PROD-029,Vitamin C Brightening Serum,Beauty,899.0,260.0,52,GlowCare Organics,20,2026-08-03,Vitamin C face serum for brightening and an everyday skincare routine.
+PROD-030,Hydrating Hyaluronic Moisturizer,Beauty,749.0,230.0,54,DermaHydra Labs,15,2026-08-13,Hyaluronic acid face cream that helps hydrate dry skin.
+PROD-031,Ultra-Light SPF 50 Sunscreen,Beauty,649.0,190.0,78,SunShield Derma,25,2026-08-06,Lightweight SPF 50 sun protection for everyday outdoor skincare.
+PROD-032,Charcoal Detox Face Wash,Beauty,449.0,130.0,50,PureSkin Botanicals,20,2026-08-17,Charcoal facial cleanser for washing oily skin and removing buildup.
+PROD-033,Active Noise-Cancelling Earbuds Pro,Electronics,3499.0,1800.0,40,SoundCore Systems,15,2026-09-15,Compact in-ear wireless buds with active noise reduction for trains and crowded travel.
+PROD-034,Smart Fitness Tracker Band,Wearables,2299.0,1100.0,25,FitTech Gear,10,2026-09-15,Wrist-worn step counter and fitness band for exercise and daily activity tracking.
+PROD-035,Compact Italian Espresso Maker,Home & Kitchen,6899.0,3900.0,8,BaristaCraft,10,2026-09-15,Small countertop coffee machine for espresso drinks in a home kitchen.
+PROD-036,Ergonomic Lumbar Office Chair,Furniture,8499.0,4800.0,15,PosturePlus Labs,5,2026-09-15,Adjustable desk seating with lower back support for long work-from-home sessions.
+PROD-037,All-Weather Thermal Running Windbreaker,Clothing,2799.0,1350.0,0,AeroFit Apparel,10,2026-09-15,"Weather-resistant running jacket for outdoor training in windy, cool conditions."
+PROD-038,Metro 15L Daypack,Bags,1599,655,3,PackWell Luggage,12,2026-09-15,Featherweight commuter backpack with a padded 14-inch laptop sleeve for train rides and office trips.
+PROD-039,City Crossbody Sling,Bags,1199,420,4,UrbanCarry Co,15,2026-09-15,"Compact lightweight shoulder bag for daily public transit, hands-free commuting and carrying essentials."
+PROD-040,Everyday Rolltop Pack,Bags,1899,790,24,PackWell Luggage,12,2026-09-15,Light water-resistant commuter bag with a rolltop and padded computer storage for biking to work.
+PROD-041,Weekender Travel Duffel,Bags,1799,740,2,UrbanCarry Co,10,2026-09-15,"Roomy overnight luggage for weekend trips, with a large compartment for spare clothes."
+PROD-042,Commuter Laptop Tote,Bags,1999,880,0,MetroCraft Goods,10,2026-09-15,Lightweight work tote with a padded laptop pocket for daily office commutes and crowded trains.
+PROD-043,Insulated Travel Tumbler,Home & Kitchen,1099,410,44,PrestigeKitchen,16,2026-09-15,Leak-resistant insulated mug that keeps tea and coffee warm during a commute.
+PROD-044,Foldable Laptop Stand,Electronics,1399,590,6,ComfortDesk Ltd,12,2026-09-15,Portable riser that raises a notebook screen for ergonomic desk posture while working remotely.
+PROD-045,Compact USB-C Power Bank,Electronics,1699,800,0,AnkerTech Corp,18,2026-09-15,"Pocket-size external battery for charging phones and earbuds on a train, flight or day trip."
